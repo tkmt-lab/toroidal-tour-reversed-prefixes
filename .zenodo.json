@@ -1,0 +1,22 @@
+{
+  "title": "Choosing a prefix of reversed columns for a toroidal tour",
+  "version": "1.0.0",
+  "publication_date": "2026-11-30",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>For odd n greater than k at least 3, reverse the first s columns of the n by n torus, keep the other columns down and every row right, and ask when the walk visits every occupied cell before returning. The paper gives an exact cycle count for gcd(n,k-1) <= s < n from at most five integer widths and uses it to choose a length from the board parameters. Counting one pair (h,r) with g at least 3 per base, 2,368,347 bases through k = 10001 each have a prefix witness; 27 fall outside the specified baseline, and a two-center rule and a divisor rule cover them. Existence for every odd k, an obstruction at every depth on one board, and Mella-Pasotti Conjecture 2.3 are outside the claims. Priority, a machine-checked formal proof of the general theorems and human peer review are outside the claims.</p><p>Tatsuhiko Takimoto is the author and bears responsibility for the claims. OpenAI Codex assisted with mathematical derivations, implementation, calculations, literature comparison and manuscript preparation. Google Gemini suggested candidate displacement rules. Anthropic Claude evaluated the scope of the results.</p><p>Licences: the article text and data are under CC BY 4.0; code is under Apache-2.0 (see LICENSE).</p>"
+}

@@ -1,0 +1,21 @@
+bases 825
+physical_cell_visits 3260703848
+claim eta cases physical_fail mismatches min_(k,r,s,actual,predicted)
+P -1 21444 10373 0 none
+P 1 21444 10482 0 none
+JQ -1 11206 3153 0 none
+JQ 1 11206 3513 0 none
+Q -1 1492 280 0 none
+Q 1 1372 236 0 none
+Q_gcd -1 1492 280 0 none
+Q_gcd 1 1372 236 0 none
+JR -1 6131 2394 0 none
+JR 1 4179 1449 0 none
+R -1 1749 241 0 none
+R 1 1016 120 0 none
+R_gcd -1 1749 241 0 none
+R_gcd 1 1016 120 0 none
+R_prime2 -1 750 0 0 none
+R_prime2 1 419 0 0 none
+Q_bound checks 1650 violations 0 max_observed_fail 2 equalities 1 first none
+PASS

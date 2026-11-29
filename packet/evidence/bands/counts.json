@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "B g=3 extra": {
+      "lengths": 227,
+      "small_lengths": 6
+    },
+    "B z=1": {
+      "0 failed": 343,
+      "1 failed": 209,
+      "bases": 552,
+      "g=3": 296,
+      "lengths": 1104,
+      "small_bases": 9,
+      "small_lengths": 18
+    },
+    "B z>1": {
+      "0 failed": 26,
+      "1 failed": 8,
+      "bases": 34,
+      "lengths": 68,
+      "small_bases": 0,
+      "small_lengths": 0
+    },
+    "C": {
+      "3 does not divide g": 234,
+      "a-1 witnesses": 30,
+      "bases": 586,
+      "branch 1": 13993,
+      "branch 2": 13993,
+      "branch 3": 65190,
+      "divisor q mod 3 = 0": 1871,
+      "divisor q mod 3 = 1": 1411,
+      "divisor q mod 3 = 2": 1255,
+      "folded divisors": 702,
+      "g=3": 296,
+      "lengths": 93176,
+      "small_bases": 10,
+      "small_lengths": 280,
+      "successful divisors of a": 658
+    },
+    "E": {
+      "bases": 289,
+      "lengths": 578,
+      "row 1,0": 94,
+      "row 1,1": 24,
+      "row 1,2": 24,
+      "row 3,0": 102,
+      "row 3,1": 22,
+      "row 3,2": 23,
+      "small_bases": 4,
+      "small_lengths": 8
+    }
+  },
+  "mismatches": 0
+}

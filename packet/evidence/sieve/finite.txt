@@ -1,0 +1,11 @@
+U 1185423
+natural 15917
+L(1,2) 1166625
+M 4
+L(div) 260
+tail 17
+outside 27
+short 61
+T 13
+total 2368347
+outside verified 27

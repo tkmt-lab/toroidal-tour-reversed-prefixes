@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript using the preferred citation."
+title: "Choosing a prefix of reversed columns for a toroidal tour"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+preferred-citation:
+  type: unpublished
+  title: "Choosing a prefix of reversed columns for a toroidal tour"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko
+  year: 2026

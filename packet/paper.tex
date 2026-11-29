@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[hidelinks,pdfauthor={Tatsuhiko Takimoto},pdftitle={Choosing a prefix of reversed columns for a toroidal tour}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\input{numbers.tex}
+\newcommand{\id}[1]{\textsf{\small #1}}
+\newcommand{\claim}[2]{\par\medskip\noindent\textbf{#1}\enspace\id{#2}.\ }
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title{Choosing a prefix of reversed columns\\for a toroidal tour}
+\author{Tatsuhiko Takimoto}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many initial columns should be reversed to turn a row--column walk into a single tour? On a square torus with an odd number of consecutive occupied diagonals, we compute the cycle count at each length $\gcd(n,k-1)\le s<n$ by Euclidean reduction of at most five widths. In the upper half of the residue range one length suffices. In the lower half we derive gcd tests and choices in two bands. For odd $3\le k\le10001$ the rules select a prefix on all \AllBases{} admissible bases with $\gcd(n,k-1)\ge3$. For $g\ge3$ and $3\le u<d/2$, the baseline tests both signs of each divisor displacement with $0<|e|<g$ and $|e|\mid\Delta$, where $\Delta=r-|A-B|$ for the center parameters of \S3. After these rules, \Outside{} bases require a further choice. A construction depending on the depth defeats any fixed window of the indicated center rules. Two prime-based choices with adjacent visit order both fail on an infinite sequence whose nine-column prefix tours. Existence for arbitrary $k$ and Conjecture 2.3 of Mella and Pasotti remain outside our conclusions.
+\end{abstract}
+\section{What constitutes a witness?}
+Take odd $n>k\ge3$. A cell $(i,j)$ on the square torus of side $n$ is occupied when $(i-j)\bmod n<k$. Move right to the next occupied cell, then down to the next occupied cell in its column, except in columns $E=[0,s)$ where the vertical direction is up. Intervals consist of integers. Let $N(s)$ count the cycles of this permutation of the $nk$ occupied cells. A witness is a length $s$ with $N(s)=1$. Put
+\[
+ h=k-1,\quad r=n\bmod h,\quad g=\gcd(h,r),\quad d=h/g,\quad u=r/g .
+\]
+Here $h,d$ are even, $r,g,u$ odd, and $\gcd(d,u)=1$. A census base is one pair $(h,r)$ with $0<r<h$ and $g\ge3$. Its least board has $n_0=h+r>k$. Its other boards have $n=n_0+\lambda h$ for positive integers $\lambda$. Unit gcd has the known witness $s=1$. The census omits this case and full boards.
+\claim{Cutting the walk}{CUT} Write $R_l(v)$ for addition by $v$ modulo $l$. For $g\le s<n$, let $S$ be the first positive return of $-h\bmod n$ to $E$. Then $N(s)$ counts the cycles of $R_s(h)S$ (products act right to left). Immediately after a horizontal move, read the diagonal number modulo $k$. Each reversed visit subtracts two. Ordinary visits preserve the number. The intervening motion by $+1$ or $-h$ reaches $E$ in every residue class modulo $g$. Thus every cycle meets a reversed column at diagonal number one. Its next such visit consists of one jump-return $S$ followed by $h$ successive reversed visits in increasing column order. This is the section of Costa, Dalai and Pasotti, Lemmas 4.7 and 4.9. For $g\le s\le h$, inducing first on $[0,h)$ gives $x\mapsto(x+n)\bmod h$. Inducing again shows that the same prefix works on every extension.
+
+\newpage
+\section{Counting cycles at a specified length}
+\claim{Five-width theorem}{WIDTH} Start from $(a,b)=(n-h,h)$. Subtract the smaller from the larger until both are at most $s$, where $g\le s<n$. Put $v=h\bmod s$. If $Q$ counts cycles of the exchange reversing the order of blocks while preserving order inside each, then
+\[
+ N(s)=Q(v,s-v,s-b,a+b-s,s-a).
+\]
+Induce the rotation $+a$ on the longer interval of length $\max(a,b)$. Its widths become $(a-b,b)$ or $(a,b-a)$. The gcd remains $g$ and $\max(a,b)\le s\le a+b$ at termination. The final return is as follows.
+\[
+\begin{array}{ccc}\toprule
+\text{domain}&\text{translation}&\text{image}\\ \midrule
+{}[0,s-a)&a &[a,s)\\
+{}[s-a,b)&a-b &[s-b,a)\\
+{}[b,s)&-b &[0,s-b)\\\bottomrule
+\end{array}
+\]
+Let $J$ reflect $[0,s)$ and $B$ reflect the three domain intervals separately. Then $S=JB$ and $A=R_s(h)J$ reflects two intervals of widths $v,s-v$. Place these two intervals on the first half of $[0,2s)$ and the three intervals of $B$ in mirror order on the other half. Reflect inside each and then reflect the whole interval. This exchanges the five blocks in reverse order and switches halves. Its two-step return counts the cycles of $BA$, conjugate to $AB$. There are at most three translations before the rank rotation and four after it. For $s\ge h$ the last $s-h$ points are fixed and the others undergo $+(n-s)\bmod h$, giving $s-h+\gcd(h,n-s)$.
+
+\paragraph{Evaluating the widths.} Delete zeros. In a nonempty list take the block of width $b$ containing the midpoint, with total widths $L,H$ on either side. For $D=|H-L|=0$ remove it and add $b$ cycles. Otherwise replace $b$ by $b\bmod D$. For $H>L$ the block translates by $D$. Inducing across the next $D$ points splices their outgoing edges onto their predecessors, shortens the block by $D$ and preserves all cycles. Reflection gives the other case. This is the inner-nose reduction of Karnauhova and Liebscher. For three widths induce the rotation $+(y+z)$ on the circle of length $x+2y+z$ on its first $x+y+z$ points. Every orbit meets the section, so $Q(x,y,z)=\gcd(x+y,y+z)$.
+
+\claim{Short prefixes and a fixed window}{SHORT} For $s=g+\delta$, $0\le\delta<g$, the return interchanges $i,i+g$ for $i<\delta$ and fixes the rest. The last three widths are $\delta,g-\delta,\delta$. If $\gcd(s,h)=\delta+1$, these transpositions join the residue cycles along a path, giving one tour. For fixed odd $g\ge3$ and $B\ge0$, choose $r=g$ and a sufficiently large even common multiple $h$ of $g,\ldots,g+B$. The rank rotation is then trivial for every length in this window and each has $g$ cycles. The longer natural-order witness below still succeeds.
+
+\newpage
+\section{Choosing a length from a residue}
+\claim{Natural order and upper half}{UP} At $u=1$ the $g$-blocks on the least board occur in natural order. Take $d/2$ full blocks and the first $(g-1)/2$ columns of the next, as in Mella--Pasotti, Theorem 5.4 and Corollary 5.6. This gives $s=(h+g-1)/2$. For $2r\ge h$ take $s=r+1$, including equality. Write $t=h-r$. The return $S$ sends $0$ to $r$, sends $1\le x<t$ to $x+r-t$ and sends $t\le x\le r$ to $x-t$. Adding $t-1$ modulo $s$ gives a single orbit. From zero descend by twos from $t-2$ to one, then from $r$ by ones to $t-1$, then by twos to zero.
+\claim{Lower-half displacement}{LOW} Throughout the lower-half results assume $g\ge3$ and $3\le u<d/2$. Write
+\[
+ m=\lceil h/(2r)\rceil,\quad A=(m-1)r,\quad B=h-mr,\quad c=|A-B|,\quad \Delta=r-c .
+\]
+For either sign with $0<|e|<g$ and $|e|\mid\Delta$, the cycle count at $mr+e$ is
+\[
+ \begin{cases}\gcd(A,B-2e)& A>B,\\ \gcd(B,A+2e)&B>A.\end{cases}
+\]
+Start the width subtraction at $(r,h-r)$. At termination the second width is $B+r$ or $B$, respectively. Delete the third of the five widths by the midpoint rule. In the first case the remaining list is $(B-e,r+c+2e,\Delta-e,A+e)$. Reduce the second width to $c+e$ and delete the third since $|e|\mid\Delta$. In the second case the list is $(B-e,\Delta+2e,c-e,A+e)$ and the second width disappears. Apply the three-width gcd. The inequalities $g\le c$ and $2g\le\Delta$ cover both signs. The separate center length in \id{PAIR} uses $e=v/2$ under the hypotheses of \S5.
+
+\claim{Switches and older supports}{SWITCH} Try $e=+1,-1,+2,-2$. All fail precisely when for each $e$ some odd prime divides both entries of its gcd. The prime may vary with $e$. Try the remaining divisors $|e|\mid\Delta$ with $2<|e|<g$ in increasing magnitude, positive first. Switch M at $g=7,u=3,d=6q+2$, $55\mid q$, $q\ge55$, returns $21q+15$. Its five widths $(21q-1,16,1,20,21q-6)$ reduce to $(2,1,2,4)$ with one cycle. Switch T uses the nearest integer $j$ to $n_0/(3r)$ with $j\ge2$, $j\ne m$. For $e=-1,+1$, take $s=jr+e$ if $r<s<h$, $w=n_0-3s$ has odd $1\le |w|\le r$, and $\gcd(w,\operatorname{sgn}(w)(r-s)-2e)=1$. Two inductions give this gcd (also one cycle for $|w|=1$). For a short prefix try $D\ge2$ dividing $\gcd(h,g-1)$ and require $\gcd(h,g+D-1)=D$. For a tail deletion try $D\ge2$ dividing $\gcd(h,r-1)$ and require $\gcd(h,r+D-1)=D$. Removing the last $D-1$ points splices a path between the $D$ residue cycles of $+(r+D-1)$, giving $s=h-D+1$. Both divisor lists are ascending. The older block comparison also admits noncontiguous supports (\id{BLOCK}). At $u=d-1$, $d\ge4$, take $d-1$ consecutive full blocks and one column of the next if $3\mid g$. Otherwise take $d/2-1$ alternate full blocks and the first $(g+1)/2$ columns of the next alternate block. Reversing the descending return and inducing on the last $g$ ranks gives a rotation by one plus the final partial width, coprime to $g$. The supplement gives the intermediate inductions and the deletion argument in \S3.
+\newpage
+\section{Divisor sieve and center bands}
+\claim{Divisor rule}{SIEVE} In the lower half take $2\le L\le\lfloor(n_0-1)/r\rfloor$, $D=n_0-Lr$, $b\mid D$, $1\le b\le r$, $\eta=\pm1$. Require $q=(D/b-\eta)/L$ integral and positive and $s=r+bq<h$. Then
+\[
+ N(s)=\gcd(r,(L-1)bq).
+\]
+Indeed $w=n_0-Ls=\eta b$. In the induced product of \S5 the local angle $\eta(r-s)$ is divisible by $b$ and the global angle is $-(L-1)s\bmod r$. At $L=2$ use $b\mid(d-u)$, $b\le r$, $\gcd(b,g)=1$. The count is $\gcd(u,h-\eta b)$. For $b=1$ a \emph{single} sign must satisfy $h\not\equiv\eta\pmod p$ for every prime $p\mid u$, $p\nmid g$. At $(g,d,u)=(3,72,35)$ the two signs give five and seven cycles. Width $37$ gives $s=142$ and one cycle. If $z\ge2$, $z^J\mid d-u$, $z^J\le r$, $\gcd(z,gu)=1$, then among $b=z^i$ ($0\le i\le J$) each target prime can forbid at most one sign per solution of $z^{2i}\equiv h^2\bmod p$. A tour follows if $\sum_p\lceil(J+1)/\operatorname{ord}_p(z^2)\rceil<2(J+1)$.
+
+\claim{Three centers}{THREE} For $3r<h<4r$, put $a=h-3r$, $b=4r-h$. The entries are $(N(r+1),N(r-1))$, so every base has a choice.
+\[
+\begin{array}{c|ccc}a\bmod4\ \backslash\ b\bmod3&0&1&2\\\hline
+1&(1,3)&(3,1)&(1,1)\\3&(3,1)&(1,1)&(1,3)\end{array}
+\]
+In the five widths at $r+1$ cancel the third and put $c=(b+4)\bmod3$. The result reduces to $Q((a-3)\bmod4,c,3-c,1)$ (at $a=3$ use $Q(0,c,2,1)$ directly). At $r-1$ the return on $[0,r)$ adds $b$. In $(a+3,b-4,b-1,1,a-1)$ delete the third width, reduce the second to $z=(b-4)\bmod3$, subtract $a+z$ from the first and reduce the last modulo four. The reduced list gives $Q(3-z,z,1,(a-1)\bmod4)$. Evaluation gives the six entries.
+
+\claim{Two centers}{TWO} For $2r<h<3r$ set $a=h-2r$, $b=3r-h$, $V=h-r$. For $1\le f<V$, write $c=(b+3f)\bmod 2f$, $y=(V-f)\bmod 2f$. Applying the three-piece return of \S2 gives
+\[
+ N(r+f)=\begin{cases}
+ Q((a-2f)\bmod 3f,c,2f-c,f)&2f\le a,\\
+ Q(y,2f-a,a-f,f)& f\le a<2f,\\
+ Q(y,f-a,a,f)& a<f<V .
+ \end{cases}
+\]
+The stopping pair is $(r,a)$ for $f\le a$ and $(r,V)$ otherwise. Removing a zero width gives the common endpoint values. For $f\mid a$, the first width in the first branch is $f,2f,0$ according to $a/f\bmod3=0,1,2$. The counts are $f+\gcd(c,2f)$ in class zero and $\gcd(f,g)$ otherwise (including $f=a$). Thus for $3\nmid g$ take $3^{v_3(a)}$. For $3\mid g$ all divisors of $a$ fail. For $a/2<f<V$, $f\mid V$ the last two branches have $y=0$ and give $\gcd(f,g)$. At $r\pm1,r\pm2$ the count is $\gcd(3,a)$. For negative displacements use the pair $(b,a)$ on $[0,r)$ and delete the third width. For $b>3f$ reduce the second modulo $2f$; the boundary pairs $(f,b)=(1,3),(2,3),(2,5)$ give the same counts $3,1,1$ for $a\bmod6=0,2,4$. If $3\mid a$, try $f=4,8,\ldots$ with $3f\le a$. Modulo $2f$ only $x,x+f$ can lift each previously failing residue $x$ modulo $f$. See the supplement, \S5.
+
+\newpage
+\section{Two candidate lengths and nondivisor widths}
+\claim{Two-length theorem}{PAIR} Continue with $3\le u<d/2$. Write $z=\lfloor h/(2r)\rfloor$ and $d=2zu+v$. Require $0<v<u$, $2z\mid g-1$, $\gcd(u,g-1)=\gcd(r,2z-1)=1$. Then
+\[
+\begin{array}{c|c}
+ s & N(s)\\\hline
+ r+(u+v)(g-1)/(2z)&\gcd(g,u+v)\\
+ (z+1)r+v/2&\gcd(g,v)
+\end{array}
+\]
+The first row uses \id{SIEVE} with $L=2z,b=u+v,\eta=1$. For the second row put $f=v/2$. Under the hypotheses above, $A>B$, $\Delta=gv$ and $f\mid\Delta$ and $3f\le\Delta$. In the four-width list of \S3 the second width reduces to $c+f$ modulo $r+f$, and the third vanishes modulo $f$. The three-width gcd reduces from $\gcd(zr,(z-1)r+(g-1)v)$ since the second argument is $-r\bmod z$. Choose a row with gcd one. For a prime power $g$ at least one works since $\gcd(v,u+v)=1$. At $(k,n_0)=(661,945)$ the rows give lengths $460,573$ and counts $5,3$. A bound $W$ on the second displacement additionally requires $v/2\le W$.
+
+\claim{Signed rotation product}{PROD} Put $H=h-r$, $w=n_0-2s=\eta b$, $0<b\le r$, $z=r-s$, $A=\eta z$. On nondivisor widths $b\nmid H$,
+\[
+ N(s)=\#\mathrm{cycles}\big(R_r(z)U_b(A)\big),
+\]
+where $U_b$ rotates only $[0,b)$. The identity needs neither $b\nmid H$ nor invertibility of $z$. Indeed inducing a rotation by $+b$ or $-b$ from length $N$ to length $l\ge b$, $b<N$, gives $U_b(l-N)R_l(b)$ or its inverse. Only the points crossing the end need extra steps. Induce first from $h$ to $s$, move the last factor around the product by conjugacy, and obtain $R_s(w)U_r(s-h)$. Induce again on $[0,r)$, which meets every orbit since $\gcd(s,w)\le b$. For $w>0$ the return is $U_b(A)R_r(b)R_r(s-h)$. For $w<0$ it is $R_r(-b)U_b(A)R_r(s-h)$. Moving a terminal rotation to the front gives the stated counts. Replacing $2s$ by $Ls$ in $w$ replaces the global angle by $w+s-h$.
+
+\claim{Prime width with adjacent visits}{PRIME} Define $J(N,l,v)$ for $2\le l\le N$ by requiring $\gcd(N,v)=1$ and testing $\epsilon=+1,-1$ in order. Use the first sign with $(l-1)(\epsilon v^{-1}\bmod N)<N$, using least residues. Otherwise the test is undefined. The visit times $xv^{-1}\bmod N$ show that the induced step is $\epsilon$. For prime $b\nmid H$ and $J(r,b,r-s)=\epsilon$, inducing \id{PROD} gives $\gcd(b,A+\epsilon)=\gcd(b,H-2\eta\epsilon)$. Failure is equivalent to $b\mid H-2\eta\epsilon$. At a fixed board and sign each failing width is a distinct prime of $H^2-4$, hence at most $\omega(H^2-4)$ such widths fail.
+
+\claim{Affine test}{AFFINE} Set $j=\lfloor(n_0+r)/(2r)\rfloor$, $W=n_0-2jr$, $t=jr-s$, $\sigma=\operatorname{sgn}t$. On the same nondivisor domain require $|t|$ prime, $2\le |t|\le b$, and $J(b,|t|,t+A)=\epsilon$. Inducing the global step $t\bmod r$ once more gives $R_b(t+A)U_{|t|}(\sigma(b-r))$. The visit test gives count $\gcd(|t|,\eta W-r+\sigma\epsilon)$. Thus failure is equivalent to $|w-W|\mid 2(\eta W-r+\sigma\epsilon)$.
+
+\newpage
+\section{The finite census}
+\claim{Finite coverage}{SMALL, CENSUS} For each even $2\le h\le K-1$ take the odd $1\le r<h$ with $g=\gcd(h,r)\ge3$. Each row below assigns a prefix at the first successful rule. An independent denominator uses even $d$, odd $1\le u<d$ coprime to $d$, weighted by the number of odd $3\le g\le(K-1)/d$.
+\begin{center}
+\begin{tabular}{llr}\toprule
+$K$ & First successful rule and returned length & Bases\\\midrule
+1999 & Upper, $r+1$ & \UpperSmall\\
+ & Four displacements, $mr+e$ & \LowerSmall\\
+ & Natural order, $(h+g-1)/2$ & \NaturalSmall\\\cmidrule{2-3}
+ & Total & \SmallBases\\\midrule
+10001 & Upper / natural & \UpperLarge{} / \NaturalLarge\\
+ & Four displacements / divisors $2<|e|<g$ & \FourLarge{} / \DivLarge\\
+ & Switch M / T & \SwitchM{} / \SwitchT\\
+ & Short prefix / tail deletion & \ShortLarge{} / \TailLarge\\
+ & Ordered blocks first applicable & 0\\
+ & Outside baseline: band / divisor & \BandCount{} / \DivCount\\\cmidrule{2-3}
+ & Total & \AllBases\\\bottomrule
+\end{tabular}
+\end{center}
+At $K=1999$ the four displacement counts in order are \FourCounts. With the older supports first, \OldSmall{} bases use those supports, \AddUpper{} use the upper rule and \AddLower{} the lower. That comparison admits separated blocks. A block support of size $s$ need not certify the prefix of size $s$.
+
+At $K=10001$ the baseline tries the upper half, lower natural order, then (for $g\ge3$, $3\le u<d/2$) $+1,-1,+2,-2$ and the remaining $0<|e|<g$, $|e|\mid\Delta$, in increasing magnitude, positive first. Next come M, T (negative first), short prefixes, tail deletion and the ordered-block criterion of Theorem 5.4 (an increasing subsequence of length $d/2+1$ in $ju\bmod(d+u)$, $0\le j<d+u$). The ascending and descending special block classes already lie in earlier rows. Published small lists fall inside the selected range and the residual least boards lie below the large-board bound $n\ge h(h-1)$. Among the \Outside{} residuals first try $r+1$ in the two-center band if $3\nmid h-2r$. Then use \id{SIEVE}, increasing $L$, then $b$, positive sign first. All divisor choices here use $L=2,b=1$ (\PosCount{} positive and \NegCount{} negative). Direct walks on the \Outside{} representatives first returned after $n_0k$ steps each, \TotalSteps{} steps together. The upper bound on $k$ enters only in the exhaustive count.
+
+At $(k,n_0)=(2325,2345)$ the four cycle counts are $3,5,11,3$. Switch M returns $s=1170$. Its five widths $(1154,16,1,20,1149)$ reduce to $(2,1,2,4)$ and one cycle. This base also admits a tail witness. At $(2885,3339)$ $g=7$ and $\Delta=154$. The one-cycle length $mr+11=1831$ has displacement above the baseline bound. After the baseline is exhausted, the positive multiplier-divisor choice gives $s=1669$. At $(7613,8767)$ the negative choice gives $s=4384$. The data give the returned length, method and both cycle counts for every residual.
+\newpage
+\section{Windows of bounded depth}
+\claim{Finite-depth obstruction}{DEPTH} For each $L\ge1$ there are infinitely many bases on which all $s=jr+e$ with $|j-m|\le L$, $0<|e|<g$, $|e|\mid2g$, and both designated triple-center trials fail. Yet $s=(m-L-1)r+1$ succeeds. The board depends on $L$.
+
+Put $u=3$, $d=6q+2$, $r=3g$, $m=q+1$. Take the product of all odd integers from 3 through $100(L+2)$ and multiply by one of $1,3,5,7$ to obtain $g\equiv7\bmod8$. Write $F=\{\pm1,\pm2\}$, $w_i(e)=(6i-1)g-2e$. Let $Z$ be the lcm of $g+2e$ for $e\in F$ and the odd parts of $g-1,3g-1$. Let $W$ be the lcm of $|w_i(e)|$ for $1\le|i|\le L$, $e\in F$, and put $b=w_{L+1}(1)$, $H'=(3g+1)/2$. Choose $q\ge3L+20$ with
+\begin{align*}
+ q&\equiv1\pmod{12},& q&\equiv0\pmod Z,\\
+ 6q+5&\equiv0\pmod W,&3g(q-L)+1&\equiv-1\pmod b .
+\end{align*}
+Add either $q\equiv0\bmod H'$ or $3q+1\equiv0\bmod H'$. The odd moduli are prime to three. If two linear forms in different groups shared an odd prime, it would divide their coefficient determinant. These determinants are nonzero and bounded by $100(L+2)$ (the pairs in $W,b$ are $(6i-1,-2e)$). Such a prime divides $g$ and cannot divide the constant terms. The congruences within each group agree. The Chinese remainder theorem supplies an infinite progression for each branch.
+
+At $i=0$ formula \id{LOW} gives $g+2e>1$ cycles for $e\in F$. Other admissible $e$ share an odd prime with $g$, and the return preserves classes modulo that prime at every center. For $0<|i|\le L$, $e\in F$, $r<|w_i(e)|<s$ and $|w_i(e)|$ divides both $n_0$ and $s$. On returning to the first $|w_i(e)|$ points the global rotation vanishes, leaving fixed points outside the local interval. At $j=(2q+1)/3$, $e=\pm1$, the count is $\gcd(2g-3e,2gq)\ge3$. At $i=L+1,e=1$ the congruence $s\equiv-1\bmod b$ gives step one, and the next induced count is $\gcd(3g,g+2)=1$. The branches distinguish success and failure of the old tail test. The full comparison and six finite examples are in the derivation and data.
+
+\paragraph{Verification.} Separate implementations compared physical walks, returns and width counts. The short check covered 40,479 lengths. The check for $g\le s<n$ covered 8,043,508, including unit gcd. The three-center and two-center checks covered 578 and 93,176 lengths through $k=401$, with literal boards through $61$. The product check on 825 bases compared 42,888 signed lengths, 2,864 prime cases, 1,650 sign-specific bounds and 2,765 conditional affine cases. For depths 1--3, all 1,224 window trials failed and all six designated next trials succeeded. These records include proof reading and separately written computations. Some checkers had seen summaries. Formal certification and independent human peer review are outside this record.
+
+\newpage
+\section{Limits and partial theorems}
+Assume $g\ge3$, $3\le u<d/2$, $n_0=h+r$ and $H=h-r$. In the width family take an odd prime $b\le r$ with $b\nmid H$, a sign $\eta=\pm1$, and set
+\[
+ w=\eta b,\qquad s=(n_0-w)/2,\qquad z=r-s,\qquad A=\eta z,\qquad D=\gcd(r,z).
+\]
+Here $r<s<h$. Write $V$ for the first positive return of $R_r(z)$ to $[0,b)$. When every residue cycle meets this interval, inducing \id{PROD} gives $VR_b(A)$ on the interval.
+
+\claim{Constant visit step}{P1} Suppose $D=1$ and the successor of every rank $x$ under $V$ is $x+q\bmod b$. Then $N(s)=\gcd(b,H-2\eta q)$. Indeed $VR_b(A)$ adds $A+q$ and $2A=b-\eta H$ with $b$ odd. On one board fix $\eta$ and an absolute step $\ell\ge1$. Among widths $b>2\ell$ with $q\equiv\pm\ell\bmod b$, each failure divides $(H-2\ell)(H+2\ell)$. Since $H>r\ge b$, this product is nonzero. Each such prime gives one length at that sign, so at most $\omega(|H^2-4\ell^2|)$ lengths fail, where $\omega$ counts distinct prime divisors.
+
+\claim{Two transpositions}{P2} Suppose $D=b-2>1$. With $v=A^{-1}\bmod b$ in $[1,b)$ the count is one if $3\min(v,b-v)<b$ and three otherwise. Indeed $2A\equiv-\eta H\bmod b$ is a unit. All $D$ classes meet the section and only classes 0 and 1 meet it twice, so $V=(0,b-2)(1,b-1)$. On the circle traversed by $R_b(A)$ the first transposition splits a cycle. The second rejoins the pieces exactly when the two pairs alternate. In time order the endpoints are $(0,-2v),(v,-v)$. Reversing orientation if necessary, put $x=\min(v,b-v)$. The open arc $(0,b-2x)$ excludes $b-x$ and contains $x$ exactly when $3x<b$.
+
+\newpage
+\claim{Limits of the two adjacent-order families}{P3} Use exactly the tests \id{PRIME} and \id{AFFINE} of \S5. The former requires $J(r,b,z)$; the latter takes $p=|t|$ prime (including 2), $w=W+2t$, $p\le b=|w|\le r$, $b\nmid H$ and $J(b,p,t+A)$ defined. The latter may have composite $b$. The comparison is against the baseline of \S6 (both signs, $0<|e|<g$, $|e|\mid\Delta$) on lower-half least representatives ordered lexicographically by $(h+1,h+r)$.
+
+Let $r=231$, $h=28+462m$, $m=i\,\mathrm{lcm}(1,\ldots,462)$ for $i\ge1$. Every term lies outside the baseline. For $W=-203$ and $L=(j-1)r=231m$, each tested width divides $L$. Thus $H\equiv W\bmod b$ and $z\equiv(w+203)/2\bmod231$ throughout the sequence. Testing the 49 odd primes up to 231 at both signs leaves just $w=-3,+3,+5$; their adjacent steps are $+1,-1,+1$ and the counts are $(\SequenceCounts)$. For the half-distance family a negative $w$ gives $t+A=L$ with no inverse modulo $b$. A positive $w$ requires $t=p$, $b=2p-203\ge p$, hence $b\ge203$. The visit inequality forces inverse residue $\pm1$ since $b<2(p-1)$. This would make the odd $b$ divide 202 or 204, impossible. The half-distance family is empty. At $s=9$, inducing the step $-28\bmod231$ on nine ranks and then adding $h$ gives the cycle $(0,8,2,3,4,5,6,7,1)$.
+
+The lexicographically least baseline residual on which both adjacent-order families lack a tour is $(30145,30267)$. Its width lengths $15130,15128$ give $(\MinimumWidths)$ cycles respectively, its half-distance length $15124$ gives $\MinimumHalf$, and $s=5$ gives one. For minimality enumerate even $h\le30144$, odd $0<r<h/2$, $g\ge3$, $u\ge3$, ending at $r=123$ for the last $h$. Of the \MinimalityBases{} pairs enumerated, each earlier pair has a certificate from the baseline or a tour in one of the two families. The supplement gives the exclusions for the full sequence and the last board. The accompanying enumeration verifies the preceding certificates and counts the cycles on all three family lengths of the last board. These comparisons concern the two specified visit tests. Other prefix lengths succeed in both examples.
+\newpage
+\section{Relation to previous work}
+Costa, Morini, Pasotti and Pellegrini (AJC 72, 2018, Propositions 3.4 and 3.6) already use terminal column intervals in special cases. Costa, Dalai and Pasotti, \emph{A tour problem on a toroidal board} (AJC 76, 2020, Lemmas 4.7 and 4.9), test a given reversed support by residue coverage and a return permutation. Here the interval structure converts that permutation into specified widths and counts all cycles, including failed lengths.
+
+Mella and Pasotti, \emph{A conjecture on the Crazy Knight's Tour Problem}, arXiv:2311.09054v2 (4 May 2026), Proposition 3.6, use ordered full blocks and a final truncated block, allowing gaps. Proposition 4.13 passes from the resulting punctured rectangle to a bishop tour. Theorem 5.4 requires both block order and cardinality. At $u=1$ Corollary 5.6 supplies the natural-order family. Theorem 2.4 extends an all-positive row or column solution. Transposition and translation match the row and column conventions. Exchanging the order of two permutation factors preserves cycle counts. Our residue choices specify the location and length of a prefix.
+
+Karnauhova and Liebscher give the Euclidean reduction for bi-rainbow meanders in DCDS 37 (2017), Lemma 4.2 and Theorem 6.2, equations (28) and (40), pp.~4849, 4854. The preprint (arXiv:1504.03099v1) gives the same reductions in Lemma 4.2 and Theorem 6.3, equations (4.6) and (6.6). Both the reduction and its three-width gcd precede this application. The board-to-width map in \S2 and the choices in \S\S3--5 supply the input to that algorithm.
+
+Mella's Parma thesis (2025), \emph{Heffter arrays and related topics}, \S3.5, pp.~51--55, Propositions 3.5.5, 3.5.6, 3.5.8, 3.5.10, Theorem 3.5.7 and Corollary 3.5.9, records the return criterion, extension and special existence classes. The comparison used the university text extraction. Johnson, Mella and Pasotti, \emph{On relative simple Heffter spaces}, J. Algebraic Combin. 64 (2026), article 32, Proposition 5.9, treats unit gcd. Corollary 5.10 and Theorem 5.11 concern biembeddings. Theorem 4.4 constructs arrays of prime order. In arXiv:2503.07445v1 the corresponding results of section 5 are Proposition 5.12, Corollary 5.9 and Theorem 5.13. Our census counts non-unit-gcd bases with a prescribed shape of support. The comparison is limited to the versions and passages examined on 27 November 2026.
+
+\paragraph{Acknowledgments and methods.} The return criterion and the meander reduction make the cycle calculation possible. The author thanks the authors of the works cited above. OpenAI Codex assisted with derivations, implementation, computational checks, literature comparison and preparation of the manuscript. Google Gemini suggested candidate displacement rules. Anthropic Claude examined the scope and interpretation of the results. Tatsuhiko Takimoto is responsible for the manuscript.
+
+\paragraph{Evidence.} Statement identifiers index \file{claims.json}. The Japanese derivations in \file{proofs/} give the intermediate reductions and CRT details. The verification record and reproduction guide identify the evidence and its limits. Conjecture 2.3, a prefix guarantee for all odd $k$, an obstruction to all legal lengths on one board, and priority in the literature are outside the claims.
+\end{document}

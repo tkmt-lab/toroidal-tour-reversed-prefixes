@@ -1,0 +1,24 @@
+# N k=2325 n=2345 s=1177 cycles=3
+# N k=2325 n=2345 s=1175 cycles=5
+# N k=2325 n=2345 s=1178 cycles=11
+# N k=2325 n=2345 s=1174 cycles=3
+# M k=2325 n=2345 s=1170 cycles=1
+# T k=2325 n=2345 s=778 cycles=11
+# T k=2325 n=2345 s=776 cycles=1
+# N k=2027481 n=2027519 s=1013767 cycles=3
+# N k=2027481 n=2027519 s=1013765 cycles=11
+# N k=2027481 n=2027519 s=1013768 cycles=17
+# N k=2027481 n=2027519 s=1013764 cycles=3
+# T k=2027481 n=2027519 s=675832 cycles=1
+# T k=2027481 n=2027519 s=675830 cycles=1
+# N k=9728889 n=9728927 s=4864471 cycles=3
+# N k=9728889 n=9728927 s=4864469 cycles=11
+# N k=9728889 n=9728927 s=4864472 cycles=17
+# N k=9728889 n=9728927 s=4864468 cycles=3
+# T k=9728889 n=9728927 s=3242968 cycles=23
+# T k=9728889 n=9728927 s=3242966 cycles=29
+check,cases,one_cycle,mismatches
+diagnostic/M,1,1,0
+diagnostic/N,12,0,0
+diagnostic/T,6,3,0
+diagnostic/board,7,2,0

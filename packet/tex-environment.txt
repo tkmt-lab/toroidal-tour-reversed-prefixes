@@ -1,0 +1,6 @@
+fonts-lmodern 2.005-1
+lmodern 2.005-1
+texlive-base 2024.20250309-1
+texlive-binaries 2024.20240313.70630+ds-6
+texlive-latex-base 2024.20250309-1
+texlive-latex-recommended 2024.20250309-1

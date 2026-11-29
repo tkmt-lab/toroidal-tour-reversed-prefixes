@@ -1,0 +1,385 @@
+{
+  "title": "Choosing a prefix of reversed columns for a toroidal tour",
+  "common_domain": "Odd integers n>k≥3; h=k−1, r=n mod h, g=gcd(h,r), d=h/g, u=r/g. Positive row direction, reversed prefix [0,s). All residue statements with g≥3 use least board n₀=h+r.",
+  "claims": [
+    {
+      "id": "CUT",
+      "paper": "paper.tex §1 (CUT)",
+      "statement": "The board cycles correspond to the cycles of rank rotation by h after the first positive return of −h mod n. For s≤h the same prefix has the same count on n+λh, λ≥0.",
+      "conditions": "odd n>k≥3; marked cells (i−j) mod n<k; rows right, E=[0,s) up; g=gcd(k−1,n), g≤s<n. For extension invariance require s≤h=k−1.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §1",
+      "verification": [
+        "VERIFICATION.md#all-lengths-and-older-supports"
+      ],
+      "evidence": [
+        "evidence/widths/counts.csv"
+      ],
+      "checkers": [
+        "code/widths/verify.cpp"
+      ]
+    },
+    {
+      "id": "WIDTH",
+      "paper": "paper.tex §2 (WIDTH)",
+      "statement": "N=Q(v,s−v,s−b,a+b−s,s−a); return has at most three translations, composition at most four. Q(x,y,z)=gcd(x+y,y+z). For h≤s<n, N=s−h+gcd(h,n−s).",
+      "conditions": "CUT; g≤s<n; stop subtracting from (n−h,h) at max(a,b)≤s≤a+b. Use v=h mod s; erase zero widths; Q reverses block order and preserves order within blocks.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §2",
+      "verification": [
+        "VERIFICATION.md#all-lengths-and-older-supports"
+      ],
+      "evidence": [
+        "evidence/widths/counts.csv"
+      ],
+      "checkers": [
+        "code/widths/verify.cpp"
+      ]
+    },
+    {
+      "id": "SHORT",
+      "paper": "paper.tex §2 (SHORT)",
+      "statement": "The last widths are (δ,g−δ,δ). The sufficient gcd connects all cycles. Among solvable bases the least displacement s−g is unbounded at each fixed g.",
+      "conditions": "s=g+δ, 0≤δ<g. Sufficient condition gcd(s,h)=δ+1. For unbounded minimum fix odd g≥3 and B≥0; r=g, h a sufficiently large even common multiple of g,…,g+B.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §2–3",
+      "verification": [
+        "VERIFICATION.md#short-prefixes",
+        "VERIFICATION.md#all-lengths-and-older-supports"
+      ],
+      "evidence": [
+        "evidence/short/short.tsv.gz",
+        "evidence/short/family.tsv",
+        "evidence/widths/counts.csv"
+      ],
+      "checkers": [
+        "code/short/verify.cpp",
+        "code/widths/verify.cpp"
+      ]
+    },
+    {
+      "id": "UP",
+      "paper": "paper.tex §3 (UP)",
+      "statement": "The upper rule gives r+1. The natural-order support is the prefix of length (h+g−1)/2.",
+      "conditions": "g≥3. For the upper rule require 2r≥h, including equality. The natural-order rule assumes u=r/g=1.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §3",
+      "verification": [
+        "VERIFICATION.md#upper-and-lower-choices"
+      ],
+      "evidence": [
+        "evidence/cover/small.csv",
+        "evidence/cover/coverage.csv"
+      ],
+      "checkers": [
+        "code/cover/verify.cpp"
+      ]
+    },
+    {
+      "id": "LOW",
+      "paper": "paper.tex §3 (LOW)",
+      "statement": "N(mr+e)=gcd(A,B−2e) if A>B, gcd(B,A+2e) if B>A. Return the length when that gcd is one.",
+      "conditions": "g≥3, 3≤u<d/2, m=ceil(h/(2r)), A=(m−1)r, B=h−mr, Δ=r−|A−B|. Signed 0<|e|<g with |e| dividing Δ. The separate positive center length e=v/2 uses the hypotheses of PAIR in §5.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §3",
+      "verification": [
+        "VERIFICATION.md#upper-and-lower-choices",
+        "VERIFICATION.md#band-formulas"
+      ],
+      "evidence": [
+        "evidence/cover/small.csv",
+        "evidence/bands/counts.json"
+      ],
+      "checkers": [
+        "code/cover/verify.cpp",
+        "code/bands/verify.py"
+      ]
+    },
+    {
+      "id": "SWITCH",
+      "paper": "paper.tex §3 (SWITCH)",
+      "statement": "Each failed displacement needs its own odd common prime divisor. M returns 21q+15. T succeeds iff gcd(w,sgn(w)(r−s)−2e)=1. The short and tail lengths are g+D−1 and h−D+1.",
+      "conditions": "For g≥3 and 3≤u<d/2 the baseline tries both signs with 0<|e|<g and |e| dividing Δ=r−|A−B|. Try +1,−1,+2,−2, then the remaining magnitudes in ascending order, positive first. M: g=7,u=3,d=6q+2, q≥55 and 55|q. T: nearest j to n₀/(3r), j≥2,j≠m,e=−1,+1,s=jr+e,r<s<h,w=n₀−3s,1≤|w|≤r odd. Short D≥2 divides gcd(h,g−1) and gcd(h,g+D−1)=D. Tail D≥2 divides gcd(h,r−1) and gcd(h,r+D−1)=D.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §3",
+      "verification": [
+        "VERIFICATION.md#upper-and-lower-choices",
+        "VERIFICATION.md#all-lengths-and-older-supports"
+      ],
+      "evidence": [
+        "evidence/cover/diagnostic.txt",
+        "evidence/cover/small.csv",
+        "evidence/widths/counts.csv"
+      ],
+      "checkers": [
+        "code/cover/verify.cpp",
+        "code/widths/verify.cpp"
+      ]
+    },
+    {
+      "id": "BLOCK",
+      "paper": "paper.tex §3 (BLOCK)",
+      "statement": "The descending support tours. An intermittent support is used only in the older comparison; the prefix census uses the upper rule here.",
+      "conditions": "g≥3,d≥4,u=d−1. If 3|g, take d−1 full consecutive blocks from 0 and one column of the next. Otherwise take d/2−1 full even-indexed blocks from 0 and (g+1)/2 columns of the next even-indexed block.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §3",
+      "verification": [
+        "VERIFICATION.md#all-lengths-and-older-supports"
+      ],
+      "evidence": [
+        "evidence/widths/counts.csv",
+        "evidence/cover/coverage.csv"
+      ],
+      "checkers": [
+        "code/widths/verify.cpp",
+        "code/cover/verify.cpp"
+      ]
+    },
+    {
+      "id": "SIEVE",
+      "paper": "paper.tex §4 (SIEVE)",
+      "statement": "N=gcd(r,(L−1)bq); at L=2 the latter divisor choices give gcd(u,h−ηb). Strict exclusion bound guarantees a survivor. In the two-center band r+1 works for 3∤h−2r; a doubling trial with f=2^i, i≥2, uses 3f≤h−2r.",
+      "conditions": "Lower half 3≤u<d/2, g≥3; 2≤L≤floor((n₀−1)/r), D=n₀−Lr, positive b|D, b≤r, η=±1, q=(D/b−η)/L integer ≥1, s=r+bq<h. At L=2 take b|(d−u), b≤r, gcd(b,g)=1. For b=1 require ONE η with h≢η mod p for EVERY prime p|u, p∤g. For powers take z≥2, J≥0, z^J|(d−u), z^J≤r, gcd(z,gu)=1 and sum over those p of ceil((J+1)/ord_p(z²)) < 2(J+1).",
+      "decision": "Accepted with the simultaneous-sign qualification",
+      "derivation": "proofs/prefixes.ja.md §4–5",
+      "verification": [
+        "VERIFICATION.md#sieve-obstructions-and-census"
+      ],
+      "evidence": [
+        "evidence/sieve/small.txt",
+        "evidence/sieve/boundaries.txt",
+        "evidence/sieve/outside.csv"
+      ],
+      "checkers": [
+        "code/sieve/small.py",
+        "code/sieve/boundaries.py",
+        "code/sieve/finite.py"
+      ]
+    },
+    {
+      "id": "THREE",
+      "paper": "paper.tex §4 (THREE)",
+      "statement": "One of r+1,r−1 tours throughout the band. Section 4 gives the six count pairs.",
+      "conditions": "Lower half as in LOW; 3r<h<4r, a=h−3r, b=4r−h. Read (a mod 4,b mod 3) for counts in (+,−) order.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §5",
+      "verification": [
+        "VERIFICATION.md#band-formulas"
+      ],
+      "evidence": [
+        "evidence/bands/counts.json"
+      ],
+      "checkers": [
+        "code/bands/verify.py"
+      ]
+    },
+    {
+      "id": "TWO",
+      "paper": "paper.tex §4 (TWO)",
+      "statement": "The three Q rows in §4 determine N(r+f). For f|a it is f+gcd(c,2f) if 3|(a/f), else gcd(f,g). For 3∤g choose f=3^v₃(a); for 3|g all f|a fail. Folded divisors give gcd(f,g).",
+      "conditions": "Lower half as in LOW; 2r<h<3r; a=h−2r,b=3r−h,V=h−r; 1≤f<V. Three branches 2f≤a, f≤a<2f, a<f<V; c=(b+3f) mod 2f, y=(V−f) mod 2f. First divisor formula needs f|a; folded divisor requires a/2<f<V and f|V.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §5",
+      "verification": [
+        "VERIFICATION.md#band-formulas"
+      ],
+      "evidence": [
+        "evidence/bands/counts.json"
+      ],
+      "checkers": [
+        "code/bands/verify.py"
+      ]
+    },
+    {
+      "id": "PAIR",
+      "paper": "paper.tex §5 (PAIR)",
+      "statement": "The lengths r+(u+v)(g−1)/(2z) and (z+1)r+v/2 have the indicated counts in order. At (k,n₀)=(661,945) the counts are 5 and 3.",
+      "conditions": "Lower half as in LOW. z=floor(h/(2r)), d=2zu+v, 0<v<u, 2z|(g−1), gcd(u,g−1)=gcd(r,2z−1)=1. Existence from the pair requires gcd(g,u+v)=1 OR gcd(g,v)=1. In particular prime-power g suffices. For a displacement window W require additionally v/2≤W for the center length.",
+      "decision": "Conditionally accepted",
+      "derivation": "proofs/prefixes.ja.md §5",
+      "verification": [
+        "VERIFICATION.md#band-formulas"
+      ],
+      "evidence": [
+        "evidence/bands/counts.json"
+      ],
+      "checkers": [
+        "code/bands/verify.py"
+      ]
+    },
+    {
+      "id": "PROD",
+      "paper": "paper.tex §5 (PROD)",
+      "statement": "For either sign N(s) counts cycles of R_r(z)U_b(A), with local rotation supported on [0,b). At b=r the two counts are g and r respectively.",
+      "conditions": "g≥3,3≤u<d/2, H=h−r, g≤s<h, w=n₀−2s=ηb, 0<b≤r, η=sgn(w), z=r−s, A=ηz. The tested domain excludes b|H. The identity itself also holds on divisor widths and requires no inverse of z.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/rotations.ja.md §1",
+      "verification": [
+        "VERIFICATION.md#signed-products"
+      ],
+      "evidence": [
+        "evidence/rotation/results.txt"
+      ],
+      "checkers": [
+        "code/rotation/verify.cpp"
+      ]
+    },
+    {
+      "id": "PRIME",
+      "paper": "paper.tex §5 (PRIME)",
+      "statement": "N=gcd(b,H−2ηε). Failure iff b|H−2ηε. At most ω(H²−4) eligible widths fail per sign. Divisibility by the product alone is only necessary across visit groups.",
+      "conditions": "PROD nondivisor domain; b prime; J(r,b,r−s)=ε defined. J(N,l,v) requires 2≤l≤N, gcd(N,v)=1; try ε=+1,−1 and take the first with (l−1)(ε v⁻¹ mod N)<N using least residues. Count widths on ONE board at ONE sign.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/rotations.ja.md §§2–3",
+      "verification": [
+        "VERIFICATION.md#signed-products"
+      ],
+      "evidence": [
+        "evidence/rotation/results.txt"
+      ],
+      "checkers": [
+        "code/rotation/verify.cpp"
+      ]
+    },
+    {
+      "id": "AFFINE",
+      "paper": "paper.tex §5 (AFFINE)",
+      "statement": "N=gcd(|t|,ηW−r+σε). In the indicated group failure iff |w−W| divides 2(ηW−r+σε).",
+      "conditions": "PROD nondivisor domain, j=floor((n₀+r)/(2r)), W=n₀−2jr, t=jr−s=(w−W)/2, σ=sgn(t), |t| PRIME, 2≤|t|≤b and J(b,|t|,t+A)=ε as defined for PRIME.",
+      "decision": "Conditionally accepted",
+      "derivation": "proofs/rotations.ja.md §4",
+      "verification": [
+        "VERIFICATION.md#signed-products"
+      ],
+      "evidence": [
+        "evidence/rotation/results.txt"
+      ],
+      "checkers": [
+        "code/rotation/verify.cpp"
+      ]
+    },
+    {
+      "id": "SMALL",
+      "paper": "paper.tex §6 (SMALL)",
+      "statement": "All 94,577 bases have a prefix. With old supports first the attribution is 78,128 old, 8,155 upper, 8,294 lower.",
+      "conditions": "Odd 3≤k≤1999, each odd 0<r<h with gcd(h,r)≥3 once. Prefix-first assignment: upper, four displacements (+1,−1,+2,−2), natural on the remaining u=1. Lower displacements apply only for u≥3.",
+      "decision": "Established by finite enumeration",
+      "derivation": "proofs/prefixes.ja.md §6",
+      "verification": [
+        "VERIFICATION.md#upper-and-lower-choices"
+      ],
+      "evidence": [
+        "evidence/cover/coverage.csv",
+        "evidence/cover/diagnostic.txt"
+      ],
+      "checkers": [
+        "code/cover/verify.cpp"
+      ]
+    },
+    {
+      "id": "CENSUS",
+      "paper": "paper.tex §6 (CENSUS)",
+      "statement": "All 2,368,347 bases have a prefix. Residual 27: band 15, divisor 12 at L=2,b=1 (+10,−2). No first hit from separated blocks. The 27 literal periods sum to 2,064,771,687.",
+      "conditions": "Odd 3≤k≤10001, odd 0<r<h, g≥3. For g≥3 and 3≤u<d/2 the baseline tries both signs with 0<|e|<g and |e| dividing Δ=r−|A−B|. Ordered baseline: upper, lower natural, +1,−1,+2,−2, remaining eligible divisors ascending (positive first), M, T (negative first), short and tail D ascending, ordered blocks. Residual: band r+1 first, multiplier L and b ascending then η=+1,−1; power-of-two fallback if needed. Representatives only; lift s by CUT.",
+      "decision": "Established by finite enumeration",
+      "derivation": "proofs/prefixes.ja.md §6",
+      "verification": [
+        "VERIFICATION.md#sieve-obstructions-and-census"
+      ],
+      "evidence": [
+        "evidence/sieve/finite.txt",
+        "evidence/sieve/outside.csv",
+        "evidence/sieve/tour.txt",
+        "evidence/sieve/prefixes.txt"
+      ],
+      "checkers": [
+        "code/sieve/finite.py",
+        "code/sieve/tour.cpp",
+        "code/sieve/witness.py",
+        "code/sieve/check_csv.py"
+      ]
+    },
+    {
+      "id": "DEPTH",
+      "paper": "paper.tex §7 (DEPTH)",
+      "statement": "Infinitely many such bases for each depth. All specified candidates fail; (m−L−1)r+1 tours. Both an old-tail branch and an outside-baseline branch exist. No uniqueness at depth L+1.",
+      "conditions": "For EACH integer L≥1 choose an appropriate base (u=3,d=6q+2,r=3g,m=q+1). Window |j−m|≤L, 0<|e|<g and |e| divides 2g; include both triple-center displacements at j=(2q+1)/3. CRT moduli, sign branches and q≥3L+20 in §7.",
+      "decision": "Established in proof review",
+      "derivation": "proofs/prefixes.ja.md §7",
+      "verification": [
+        "VERIFICATION.md#sieve-obstructions-and-census"
+      ],
+      "evidence": [
+        "evidence/sieve/obstruction.txt",
+        "evidence/sieve/obstruction.csv"
+      ],
+      "checkers": [
+        "code/sieve/obstruction.py"
+      ]
+    },
+    {
+      "id": "P1",
+      "paper": "paper.tex §8 (P1)",
+      "statement": "N(s)=gcd(b,H−2ηq). At most ω(|H²−4ℓ²|) eligible widths fail on one board at the fixed sign and absolute step.",
+      "conditions": "Lower half, odd prime b≤r, b∤H, s=(n₀−ηb)/2, z=r−s, A=ηz, D=gcd(r,z)=1. First return on [0,b) adds q. For the bound fix η and ℓ≥1, with b>2ℓ and q≡±ℓ mod b.",
+      "decision": "Established in proof review and finite comparison",
+      "derivation": "proofs/prefixes.ja.md §8",
+      "verification": [
+        "VERIFICATION.md#limits-and-partial-theorems"
+      ],
+      "evidence": [
+        "evidence/prime/verification.txt"
+      ],
+      "checkers": [
+        "code/prime/verify.py",
+        "code/prime/board.cpp"
+      ]
+    },
+    {
+      "id": "P2",
+      "paper": "paper.tex §8 (P2)",
+      "statement": "One cycle if 3min(v,b−v)<b, exactly three otherwise.",
+      "conditions": "Same lower-half odd nondivisor prime widths and signed length as P1. Here D=b−2>1 and v is the least positive inverse of A modulo b.",
+      "decision": "Established in proof review and finite comparison",
+      "derivation": "proofs/prefixes.ja.md §8",
+      "verification": [
+        "VERIFICATION.md#limits-and-partial-theorems"
+      ],
+      "evidence": [
+        "evidence/prime/verification.txt"
+      ],
+      "checkers": [
+        "code/prime/verify.py",
+        "code/prime/board.cpp"
+      ]
+    },
+    {
+      "id": "P3",
+      "paper": "paper.tex §8 (P3)",
+      "statement": "For r=231, h=28+462i lcm(1,…,462), i≥1, the width counts are 3,3,5, the half-distance family is empty, and s=9 tours. At the least residual (30145,30267) the width counts are 7,11 and the half-distance count is 5, while s=5 tours.",
+      "conditions": "Lower-half least representatives outside the §6 baseline, ordered by (h+1,h+r). Use PRIME and AFFINE exactly with their respective adjacent-order tests J(r,b,z) and J(b,|t|,t+A); the prime in AFFINE is |t|≤b and may be 2. For g≥3 and 3≤u<d/2 the baseline tries both signs with 0<|e|<g and |e| dividing Δ=r−|A−B|.",
+      "decision": "Established in proof review and finite comparison",
+      "derivation": "proofs/prefixes.ja.md §8",
+      "verification": [
+        "VERIFICATION.md#limits-and-partial-theorems"
+      ],
+      "evidence": [
+        "evidence/prime/verification.txt"
+      ],
+      "checkers": [
+        "code/prime/verify.py",
+        "code/prime/board.cpp",
+        "code/prime/prefix.cpp"
+      ]
+    }
+  ],
+  "not_claimed": [
+    "Conjecture 2.3 of Mella–Pasotti",
+    "Uniform existence for arbitrary odd k",
+    "All depths blocked on one board",
+    "A formal proof or a literature-wide priority claim"
+  ],
+  "remaining_obligations": [
+    "Independent assessment of this edition and disposition of any findings."
+  ]
+}

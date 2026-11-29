@@ -1,0 +1,18 @@
+physical board vs lemma: 35285 matched
+3f=a 394
+all f 9233
+band bases 586
+band four 2344
+bases 1527
+distinct board lengths 35285
+div sign -1 13357
+div sign 1 12348
+div tours 8802
+doubling 1302
+doubling 3f=a 87
+non-strict J=0 56
+non-strict J>=1 12
+q=1 4224
+selector tours 1527
+strict J=0 1471
+strict J>=1 1740

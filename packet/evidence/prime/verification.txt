@@ -1,0 +1,27 @@
+controls literal [3, 3, 3, 1, 1, 3, 3, 3] reversed sign rejected (37, 51, 28) actual 5 wrong 1
+old 4719 4823 short 2 s 8
+old 5303 6457 short 2 s 12
+old 6227 6457 short 2 s 12
+old 8999 12001 short 2 s 12
+old 13203 13317 short 2 s 24
+old 15237 15899 short 2 s 14
+old 20381 20485 short 2 s 6
+old 21011 30019 short 2 s 12
+old 21165 21659 tail 13 s 21152
+old 24375 30149 short 2 s 8
+old 27017 29161 tail 2 s 27015
+old 28995 32459 short 2 s 8
+old 30055 30087 short 2 s 4
+target_bases 10698062 lower 10693772 width 4099 half 177 residual 14
+prefix witnesses {'width': 4099, 'half': 177, 'short': 11, 'tail': 2} remaining [(30145, 30267)]
+small {'P1 adjacent': 2864, 'P1 multiple': 863, 'P1 other': 3166, 'P1 single': 5167, 'P2 cycles=1': 77, 'P2 cycles=3': 43, 'bases': 825, 'unit': 19355} eligible 22412 bound groups 3867
+small cells traversed 1663907544
+minimal {'width': [(15130, 7, 7, -1), (15128, 11, 11, 1)], 'half': [(15124, 5, 19, -1)]} s:cycles [(15124, 5), (15128, 11), (15130, 7), (5, 1), (9, 9), (15133, 1)]
+minimal old T [(10085, 11), (10087, 5)]
+minimal old lower e=-2,-1,1,2 [13, 11, 7, 5]
+M0 5926546716486273486129248919352050648684107321657998107827554310422251454176481435829400880653834683401811881285468619597996298287412343176443871053247610095143531633013605352753768436342095292122144000
+sequence nine images [8, 0, 3, 4, 5, 6, 7, 1, 2]
+m/M0 1 width (w,eps,cycles) [(-3, 1, 3), (3, -1, 3), (5, 1, 5)] half 0 s=9 1
+m/M0 2 width (w,eps,cycles) [(-3, 1, 3), (3, -1, 3), (5, 1, 5)] half 0 s=9 1
+m/M0 3 width (w,eps,cycles) [(-3, 1, 3), (3, -1, 3), (5, 1, 5)] half 0 s=9 1
+PASS

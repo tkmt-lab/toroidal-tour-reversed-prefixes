@@ -1,0 +1,28 @@
+name: Reproduce the packet
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # Debian 13 matches the reference build named in packet/VERIFY.md.
+    container: debian:13
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates bash coreutils gawk g++ python3 texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
+      - uses: actions/checkout@v4
+      - name: Commands from packet/VERIFY.md
+        working-directory: packet
+        shell: bash
+        run: |
+          python3 -B code/manifest.py
+          work=$(mktemp -d ../tour-replay.XXXXXXXX)
+          bash code/replay.sh "$work"
+          python3 -B code/manifest.py
